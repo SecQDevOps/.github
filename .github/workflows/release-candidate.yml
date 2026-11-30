@@ -57,7 +57,7 @@ jobs:
             exit 1
           fi
 
-      # The version script lives beside this workflow, in a public repository.
+      # The two scripts it runs live in this repository's tools/, which is public.
       - uses: actions/checkout@v5
         with:
           repository: SecQDevOps/.github
@@ -86,9 +86,9 @@ jobs:
           BRANCH: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          next=$(node org/scripts/next-version.cjs)
+          next=$(node org/tools/next-version.cjs)
           version=$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/rc/v$next-rc-" --jq '.[].ref' \
-            | bash org/scripts/next-candidate.sh "$next")
+            | bash org/tools/next-candidate.sh "$next")
           {
             echo "version=$version"
             echo "branch=rc/v$version"
