@@ -3,5 +3,9 @@
 
 # Windows virtualenv layout, created by running a Python tool from this
 # directory. Nothing here is meant to be checked in.
+# On a case-insensitive checkout (core.ignorecase, the default on Windows and
+# on /mnt/c under WSL) these also match lib/ and scripts/, and git add skips
+# new files there without a word. Keep tracked files out of directories of
+# either name.
 Lib/
 Scripts/
