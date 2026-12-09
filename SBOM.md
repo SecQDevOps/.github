@@ -1,7 +1,7 @@
 # SBOM: .github
 
-- **Commit screened:** `ad16b26` (`main`, 8 December 2026)
-- **This repository's own licence:** none (GitHub), no licence file
+- **Commit screened:** `8d9f527` (`sbom/epl-2.0-screening-2026-12-09`, 9 December 2026)
+- **This repository's own licence:** EPL-2.0 (licence file LICENSE; not yet on main, which GitHub reads)
 - **Target licence:** EPL-2.0. Every dependency that is distributed with QNODE must be compatible with it.
 - **Depth:** screened in 1 loop(s), one per depth, from depth 1 (direct dependencies) to depth 1, the deepest this repository's tree reaches: no depth limit, every package screened.
 
