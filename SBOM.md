@@ -4,8 +4,9 @@
 - **This repository's own licence:** EPL-2.0 (licence file LICENSE; not yet on main, which GitHub reads)
 - **Target licence:** EPL-2.0. Every dependency that is distributed with QNODE must be compatible with it.
 - **Depth:** screened in 1 loop(s), one per depth, from depth 1 (direct dependencies) to depth 1, the deepest this repository's tree reaches: no depth limit, every package screened.
+- **Screening:** one of the eleven SBOMs of QNODE's licence screening for EPL-2.0. The report, the decisions on what may be distributed and the copyright screening are in qnode-at-home's [`docs/licensing/`](https://github.com/SecQDevOps/qnode-at-home/tree/main/docs/licensing).
 
-**Compatible column:** ✅ yes (permissive or EPL-compatible) · ⚠️ conditional (allowed with an obligation or a decision, see the note) · ❌ no (GPL, LGPL, AGPL or a non-open licence in what is distributed: blocking under the project's rule) · ➖ not distributed (dev, test, build or CI tooling: its licence does not attach to the distributed work) · ❓ unknown (no licence found).
+**Compatible column:** ✅ yes (permissive or EPL-compatible) · ⚠️ conditional (allowed with an obligation or a decision, see the note) · ❌ no (GPL, LGPL, AGPL or a non-open licence in what is distributed: blocking under the project's rule, except an LGPL library vendored unmodified inside a third-party wheel, which is ⚠️) · ➖ not distributed (dev, test, build or CI tooling: its licence does not attach to the distributed work) · ❓ unknown (no licence found).
 
 **Scope column:** runtime (shipped) · optional:&lt;extra&gt; (shipped with that extra) · build (build time only) · test · dev:&lt;group&gt; · ci (GitHub Actions) · image (container image).
 
