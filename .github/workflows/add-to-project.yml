@@ -9,7 +9,13 @@ on:
 jobs:
   add-and-sort:
     name: Add item to project and set column
-    runs-on: self-hosted
+    # This workflow fires only for this repository's own issues and pull
+    # requests, and this repository is public. The self-hosted runners serve
+    # private repositories only: a public repository's pull request from a fork
+    # would otherwise run its code on them. So a self-hosted job here is never
+    # picked up and waits until it is cancelled. GitHub-hosted runners are free
+    # for public repositories.
+    runs-on: ubuntu-latest
     steps:
       - name: Add to GitHub Project
         id: add-item
