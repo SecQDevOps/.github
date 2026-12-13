@@ -41,10 +41,47 @@ jobs:
       patch: ${{ steps.rp.outputs.patch }}
       sha: ${{ steps.rp.outputs.sha }}
     steps:
+      # The release PR is opened with the organisation's GitHub App, not with
+      # GITHUB_TOKEN. GitHub starts no workflow for anything GITHUB_TOKEN does,
+      # so a release PR opened with it never ran its checks. An App installation
+      # token does start them.
+      #
+      # This needs two settings in the organisation:
+      # - The App (QNODE@home-E2E-Testsuite) has Contents, Issues and Pull requests
+      #   set to read and write, and is installed on every repository that calls
+      #   this workflow.
+      # - Its ID (variable SUBMODULES_APP_ID) and private key (secret
+      #   SUBMODULES_APP_KEY) reach that repository. The callers pass
+      #   `secrets: inherit`.
+      #
+      # No workflow listens for tags or release events, so the tag and release
+      # the App now creates start nothing else.
+      - name: Check that the release App can be used here
+        env:
+          APP_ID: ${{ vars.SUBMODULES_APP_ID }}
+          APP_KEY_SET: ${{ secrets.SUBMODULES_APP_KEY != '' }}
+        run: |
+          if [ -z "$APP_ID" ] || [ "$APP_KEY_SET" != "true" ]; then
+            echo "::error title=Release App not available::$GITHUB_REPOSITORY cannot see the variable SUBMODULES_APP_ID or the secret SUBMODULES_APP_KEY. Make both available to it (organisation settings -> Secrets and variables -> Actions), and install the App on it with Contents, Issues and Pull requests: read and write."
+            exit 1
+          fi
+
+      - name: Mint a token that starts the release PR's checks
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.SUBMODULES_APP_ID }}
+          private-key: ${{ secrets.SUBMODULES_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+
       - uses: googleapis/release-please-action@v5
         id: rp
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
 
       # A branch at the release's own commit, so a fix to it can be forked from
       # there while main moves on. Named for the tag: release/v3.1.2.
@@ -102,11 +139,15 @@ jobs:
       # moving an expression from one block to the other.
       # ('' is falsy in GitHub expressions, so `pr || '{}'` yields '{}', and
       # fromJSON('{}').headBranchName is null, i.e. an empty string.)
+      # Checked out with the App's token, so the uv.lock commit pushed below
+      # starts the PR's checks on its new head. Pushed with GITHUB_TOKEN, it would
+      # leave the head commit without any.
       - name: Check out the release PR branch
         if: steps.rp.outputs.prs_created == 'true'
         uses: actions/checkout@v5
         with:
           ref: ${{ fromJSON(steps.rp.outputs.pr || '{}').headBranchName }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Look for a uv project
         id: uv
