@@ -13,7 +13,13 @@ permissions:
 
 jobs:
   assign:
-    runs-on: self-hosted
+    # The private repositories that call this run it on their self-hosted
+    # runners. This public repository's own pull requests cannot: the
+    # self-hosted runners serve private repositories only, so that a fork's
+    # pull request never runs on them. Those run on a GitHub-hosted runner,
+    # which is free for public repositories. In a called workflow, `github`
+    # is the caller's context, so this reads the caller's visibility.
+    runs-on: ${{ github.event.repository.private && 'self-hosted' || 'ubuntu-latest' }}
     steps:
       - uses: actions/github-script@v7 # Updated to v7
         env:
