@@ -124,10 +124,10 @@ problems (a `gitleaks` hit, a non-fixable check, …).
 ## Releases, Release Branches and Candidates
 
 - **A release** is cut by release-please when its release pull request is merged. release-please
-  runs for every repository from `qnode-at-home`'s `release-please.yml`, every 15 minutes, with the
-  organisation's GitHub App, so release pull requests run their checks. It also creates a branch at
-  the released commit, `release/v3.1.2`, so a fix to that release is forked from there while `main`
-  moves on. Each repository builds its image when the release is published.
+  runs in each repository, on every push to `main`, with the organisation's release App, so release
+  pull requests run their checks. It also creates a branch at the released commit,
+  `release/v3.1.2`, so a fix to that release is forked from there while `main` moves on. Each
+  repository builds its image when the release is published.
 - **A release candidate** is made by hand: *Actions → Release candidate → Run workflow*, on the
   branch to make one of. It is named for the version that branch would release next, counted up:
   the branch `rc/v3.1.2-rc-1` and, in a repository that publishes images, the image tag
